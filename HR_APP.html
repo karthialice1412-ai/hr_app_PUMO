@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete HR Document Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo i {
+            font-size: 36px;
+            color: #2c3e50;
+        }
+        
+        .logo h1 {
+            font-size: 32px;
+            color: #2c3e50;
+        }
+        
+        .logo span {
+            color: #3498db;
+        }
+        
+        .tagline {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        /* Document Type Selector */
+        .doc-type-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .doc-type-btn {
+            padding: 12px 25px;
+            background: #ecf0f1;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .doc-type-btn.active {
+            background: #3498db;
+            color: white;
+        }
+        
+        .doc-type-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        /* Left Side - Forms */
+        .forms-section {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Right Side - Preview */
+        .preview-section {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .preview-content {
+            flex: 1;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            overflow: auto;
+        }
+        
+        /* Form Styles */
+        .form-container {
+            display: none;
+        }
+        
+        .form-container.active {
+            display: block;
+        }
+        
+        .form-section-title {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-success {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .preview-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ecf0f1;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-icon:hover {
+            background: #3498db;
+            color: white;
+        }
+        
+        /* Preview Placeholder */
+        .preview-placeholder {
+            text-align: center;
+            padding: 100px 20px;
+            color: #95a5a6;
+        }
+        
+        .preview-placeholder i {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .doc-type-selector {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-file-contract"></i>
+                <h1>HR<span>Document</span>Pro</h1>
+            </div>
+            <p class="tagline">Generate Professional HR Documents in Minutes</p>
+            
+            <!-- Document Type Selector -->
+            <div class="doc-type-selector">
+                <button class="doc-type-btn active" data-doc="payslip">
+                    <i class="fas fa-money-check-alt"></i> Payslip
+                </button>
+                <button class="doc-type-btn" data-doc="offer">
+                    <i class="fas fa-envelope-open-text"></i> Offer Letter
+                </button>
+                <button class="doc-type-btn" data-doc="experience">
+                    <i class="fas fa-certificate"></i> Experience Letter
+                </button>
+                <button class="doc-type-btn" data-doc="relieving">
+                    <i class="fas fa-file-signature"></i> Relieving Letter
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Side - Forms -->
+            <div class="forms-section">
+                <!-- Payslip Form -->
+                <div class="form-container active" id="payslip-form">
+                    <h2 class="form-section-title">
+                        <i class="fas fa-money-check-alt"></i> Payslip Details
+                    </h2>
+                    
+                    <!-- Employee Details -->
+                    <h3 style="color: #3498db; margin-bottom: 20px;">
+                        <i class="fas fa-user"></i> Employee Information
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i> Employee Name
+                            <span style="color: #e74c3c;">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="p-emp-name" placeholder="Enter full name">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-id-card"></i> Employee ID
+                                <span style="color: #e74c3c;">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="p-emp-id" placeholder="EMP001">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-building"></i> Department
+                            </label>
+                            <input type="text" class="form-control" id="p-dept" placeholder="IT Department">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-briefcase"></i> Designation
+                            </label>
+                            <input type="text" class="form-control" id="p-designation" placeholder="Software Engineer">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-calendar"></i> Month & Year
+                            </label>
+                            <input type="month" class="form-control" id="p-month">
+                        </div>
+                    </div>
+                    
+                    <!-- Salary Details -->
+                    <h3 style="color: #3498db; margin: 30px 0 20px;">
+                        <i class="fas fa-calculator"></i> Salary Details
+                    </h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Basic Salary (₹)</label>
+                            <input type="number" class="form-control" id="p-basic" value="50000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">HRA (₹)</label>
+                            <input type="number" class="form-control" id="p-hra" value="20000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">DA (₹)</label>
+                            <input type="number" class="form-control" id="p-da" value="10000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Other Allowances (₹)</label>
+                            <input type="number" class="form-control" id="p-other" value="5000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">PF Deduction (₹)</label>
+                            <input type="number" class="form-control" id="p-pf" value="6000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Professional Tax (₹)</label>
+                            <input type="number" class="form-control" id="p-tax" value="2000">
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="generatePayslip()">
+                            <i class="fas fa-file-invoice-dollar"></i> Generate Payslip
+                        </button>
+                        <button class="btn btn-success" onclick="calculateSalary()">
+                            <i class="fas fa-calculator"></i> Calculate Net Salary
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Offer Letter Form -->
+                <div class="form-container" id="offer-form">
+                    <h2 class="form-section-title">
+                        <i class="fas fa-envelope-open-text"></i> Offer Letter Details
+                    </h2>
+                    
+                    <!-- Candidate Details -->
+                    <h3 style="color: #3498db; margin-bottom: 20px;">
+                        <i class="fas fa-user-graduate"></i> Candidate Information
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i> Candidate Name
+                            <span style="color: #e74c3c;">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="o-candidate-name" placeholder="Enter candidate name">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" class="form-control" id="o-email" placeholder="candidate@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-phone"></i> Phone Number
+                            </label>
+                            <input type="tel" class="form-control" id="o-phone" placeholder="+91 9876543210">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-map-marker-alt"></i> Address
+                        </label>
+                        <textarea class="form-control" id="o-address" rows="3" placeholder="Full address of candidate"></textarea>
+                    </div>
+                    
+                    <!-- Job Details -->
+                    <h3 style="color: #3498db; margin: 30px 0 20px;">
+                        <i class="fas fa-briefcase"></i> Job Details
+                    </h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-briefcase"></i> Job Title
+                                <span style="color: #e74c3c;">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="o-job-title" placeholder="Software Engineer">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-building"></i> Department
+                            </label>
+                            <input type="text" class="form-control" id="o-dept" placeholder="Information Technology">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-calendar"></i> Joining Date
+                                <span style="color: #e74c3c;">*</span>
+                            </label>
+                            <input type="date" class="form-control" id="o-join-date">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-money-bill-wave"></i> Annual Salary (₹)
+                            </label>
+                            <input type="number" class="form-control" id="o-salary" value="1200000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-map-marker-alt"></i> Work Location
+                        </label>
+                        <input type="text" class="form-control" id="o-location" placeholder="Chennai Office">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user-tie"></i> Reporting Manager
+                        </label>
+                        <input type="text" class="form-control" id="o-manager" placeholder="Mr. John Doe">
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="generateOfferLetter()">
+                            <i class="fas fa-envelope-open-text"></i> Generate Offer Letter
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Experience Letter Form -->
+                <div class="form-container" id="experience-form">
+                    <h2 class="form-section-title">
+                        <i class="fas fa-certificate"></i> Experience Letter Details
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i> Employee Name
+                            <span style="color: #e74c3c;">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="e-emp-name" placeholder="Enter employee name">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-id-card"></i> Employee ID
+                            </label>
+                            <input type="text" class="form-control" id="e-emp-id" placeholder="EMP001">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-briefcase"></i> Designation
+                            </label>
+                            <input type="text" class="form-control" id="e-designation" placeholder="Software Engineer">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-calendar"></i> Joining Date
+                                <span style="color: #e74c3c;">*</span>
+                            </label>
+                            <input type="date" class="form-control" id="e-join-date">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-calendar"></i> Leaving Date
+                            </label>
+                            <input type="date" class="form-control" id="e-leave-date">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-building"></i> Department
+                        </label>
+                        <input type="text" class="form-control" id="e-dept" placeholder="Information Technology">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-star"></i> Performance Rating
+                        </label>
+                        <select class="form-control" id="e-performance">
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good">Good</option>
+                            <option value="Satisfactory">Satisfactory</option>
+                            <option value="Average">Average</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-tasks"></i> Key Responsibilities
+                        </label>
+                        <textarea class="form-control" id="e-responsibilities" rows="3" placeholder="Describe key responsibilities"></textarea>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="generateExperienceLetter()">
+                            <i class="fas fa-certificate"></i> Generate Experience Letter
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Relieving Letter Form -->
+                <div class="form-container" id="relieving-form">
+                    <h2 class="form-section-title">
+                        <i class="fas fa-file-signature"></i> Relieving Letter Details
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i> Employee Name
+                            <span style="color: #e74c3c;">*</span>
+                        </label>
+                        <input type="text" class="form-control" id="r-emp-name" placeholder="Enter employee name">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-id-card"></i> Employee ID
+                            </label>
+                            <input type="text" class="form-control" id="r-emp-id" placeholder="EMP001">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-briefcase"></i> Designation
+                            </label>
+                            <input type="text" class="form-control" id="r-designation" placeholder="Software Engineer">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-calendar"></i> Joining Date
+                                <span style="color: #e74c3c;">*</span>
+                            </label>
+                            <input type="date" class="form-control" id="r-join-date">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-calendar"></i> Relieving Date
+                                <span style="color: #e74c3c;">*</span>
+                            </label>
+                            <input type="date" class="form-control" id="r-relieve-date">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-building"></i> Department
+                        </label>
+                        <input type="text" class="form-control" id="r-dept" placeholder="Information Technology">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-comment"></i> Reason for Leaving
+                        </label>
+                        <select class="form-control" id="r-reason">
+                            <option value="Personal reasons">Personal reasons</option>
+                            <option value="Better opportunity">Better opportunity</option>
+                            <option value="Career growth">Career growth</option>
+                            <option value="Relocation">Relocation</option>
+                            <option value="Resignation">Resignation</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-check-circle"></i> Clearance Status
+                        </label>
+                        <select class="form-control" id="r-clearance">
+                            <option value="All dues cleared">All dues cleared</option>
+                            <option value="Pending clearance">Pending clearance</option>
+                            <option value="Partially cleared">Partially cleared</option>
+                        </select>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="generateRelievingLetter()">
+                            <i class="fas fa-file-signature"></i> Generate Relieving Letter
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Preview -->
+            <div class="preview-section">
+                <div class="preview-header">
+                    <h3><i class="fas fa-eye"></i> Document Preview</h3>
+                    <div class="preview-actions">
+                        <button class="btn-icon" onclick="printDocument()" title="Print">
+                            <i class="fas fa-print"></i>
+                        </button>
+                        <button class="btn-icon" onclick="downloadDocument()" title="Download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="btn-icon" onclick="clearForm()" title="Clear">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="preview-content" id="previewArea">
+                    <div class="preview-placeholder">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>Document Preview</h4>
+                        <p>Select document type, fill details and click Generate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 HR Document Pro. All data is processed locally in your browser.</p>
+            <p>Generate professional HR documents instantly - Payslips, Offer Letters, Experience & Relieving Letters</p>
+        </div>
+    </div>
+
+    <script>
+        // Document Type Switching
+        document.querySelectorAll('.doc-type-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.doc-type-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Hide all forms
+                document.querySelectorAll('.form-container').forEach(form => {
+                    form.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Show corresponding form
+                const docType = button.getAttribute('data-doc');
+                document.getElementById(`${docType}-form`).classList.add('active');
+                
+                // Clear preview
+                document.getElementById('previewArea').innerHTML = `
+                    <div class="preview-placeholder">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>${button.textContent} Preview</h4>
+                        <p>Fill details and click Generate</p>
+                    </div>
+                `;
+            });
+        });
+        
+        // Format currency
+        function formatCurrency(amount) {
+            return amount.toLocaleString('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+        
+        // Generate Payslip
+        function generatePayslip() {
+            const name = document.getElementById('p-emp-name').value.trim();
+            const id = document.getElementById('p-emp-id').value.trim();
+            const dept = document.getElementById('p-dept').value.trim();
+            const designation = document.getElementById('p-designation').value.trim();
+            const month = document.getElementById('p-month').value;
+            
+            const basic = parseFloat(document.getElementById('p-basic').value) || 0;
+            const hra = parseFloat(document.getElementById('p-hra').value) || 0;
+            const da = parseFloat(document.getElementById('p-da').value) || 0;
+            const other = parseFloat(document.getElementById('p-other').value) || 0;
+            const pf = parseFloat(document.getElementById('p-pf').value) || 0;
+            const tax = parseFloat(document.getElementById('p-tax').value) || 0;
+            
+            if (!name || !id) {
+                alert('Please enter Employee Name and ID');
+                return;
+            }
+            
+            const gross = basic + hra + da + other;
+            const deductions = pf + tax;
+            const net = gross - deductions;
+            
+            // Format month
+            const [year, monthNum] = month.split('-');
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                               'July', 'August', 'September', 'October', 'November', 'December'];
+            const monthName = monthNames[parseInt(monthNum) - 1] || '';
+            
+            // Generate HTML
+            const html = `
+                <div style="font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 20px;">
+                    <!-- Company Header -->
+                    <div style="text-align: center; border-bottom: 3px solid #2c3e50; padding-bottom: 20px; margin-bottom: 30px;">
+                        <h1 style="color: #2c3e50; margin-bottom: 10px;">TECHNOVA SOLUTIONS PVT LTD</h1>
+                        <p style="color: #7f8c8d;">123 Business Park, Sector 62, Noida - 201309</p>
+                        <p style="color: #7f8c8d;">Phone: +91 11 2345 6789 | Email: hr@technova.com</p>
+                    </div>
+                    
+                    <!-- Payslip Title -->
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <h2 style="color: #3498db; background: #ecf0f1; padding: 15px; border-radius: 10px;">
+                            PAYSLIP FOR ${monthName.toUpperCase()} ${year}
+                        </h2>
+                    </div>
+                    
+                    <!-- Employee Details -->
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+                        <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                            <div>
+                                <p><strong>Employee Name:</strong> ${name}</p>
+                                <p><strong>Employee ID:</strong> ${id}</p>
+                                <p><strong>Designation:</strong> ${designation}</p>
+                            </div>
+                            <div>
+                                <p><strong>Department:</strong> ${dept}</p>
+                                <p><strong>Payment Date:</strong> ${new Date().toLocaleDateString('en-IN')}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Earnings -->
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;">EARNINGS</h3>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                            <tr style="background: #34495e; color: white;">
+                                <th style="padding: 12px; text-align: left;">Component</th>
+                                <th style="padding: 12px; text-align: right;">Amount (₹)</th>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 12px;">Basic Salary</td>
+                                <td style="padding: 12px; text-align: right;">${formatCurrency(basic)}</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 12px;">House Rent Allowance (HRA)</td>
+                                <td style="padding: 12px; text-align: right;">${formatCurrency(hra)}</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 12px;">Dearness Allowance (DA)</td>
+                                <td style="padding: 12px; text-align: right;">${formatCurrency(da)}</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 12px;">Other Allowances</td>
+                                <td style="padding: 12px; text-align: right;">${formatCurrency(other)}</td>
+                            </tr>
+                            <tr style="background: #2ecc71; color: white; font-weight: bold;">
+                                <td style="padding: 12px;">GROSS SALARY</td>
+                                <td style="padding: 12px; text-align: right;">${formatCurrency(gross)}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Deductions -->
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px;">DEDUCTIONS</h3>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                            <tr style="background: #34495e; color: white;">
+                                <th style="padding: 12px; text-align: left;">Component</th>
+                                <th style="padding: 12px; text-align: right;">Amount (₹)</th>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 12px;">Provident Fund (PF)</td>
+                                <td style="padding: 12px; text-align: right;">${formatCurrency(pf)}</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 12px;">Professional Tax</td>
+                                <td style="padding: 12px; text-align: right;">${formatCurrency(tax)}</td>
+                            </tr>
+                            <tr style="background: #e74c3c; color: white; font-weight: bold;">
+                                <td style="padding: 12px;">TOTAL DEDUCTIONS</td>
+                                <td style="padding: 12px; text-align: right;">${formatCurrency(deductions)}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <!-- Net Salary -->
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; text-align: center;">
+                        <h2 style="margin: 0;">NET SALARY PAYABLE</h2>
+                        <h1 style="margin: 10px 0; font-size: 36px;">₹${formatCurrency(net)}</h1>
+                    </div>
+                    
+                    <!-- Footer -->
+                    <div style="margin-top: 40px; padding-top: 20px; border-top: 2px dashed #bdc3c7; text-align: center; color: #7f8c8d; font-size: 12px;">
+                        <p>This is a computer generated payslip and does not require signature.</p>
+                        <p>Generated on: ${new Date().toLocaleString('en-IN')}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('previewArea').innerHTML = html;
+            alert(`✅ Payslip generated for ${name}!\nNet Salary: ₹${formatCurrency(net)}`);
+        }
+        
+        // Generate Offer Letter
+        function generateOfferLetter() {
+            const name = document.getElementById('o-candidate-name').value.trim();
+            const email = document.getElementById('o-email').value.trim();
+            const phone = document.getElementById('o-phone').value.trim();
+            const address = document.getElementById('o-address').value.trim();
+            const jobTitle = document.getElementById('o-job-title').value.trim();
+            const dept = document.getElementById('o-dept').value.trim();
+            const joinDate = document.getElementById('o-join-date').value;
+            const salary = parseFloat(document.getElementById('o-salary').value) || 0;
+            const location = document.getElementById('o-location').value.trim();
+            const manager = document.getElementById('o-manager').value.trim();
+            
+            if (!name || !jobTitle || !joinDate) {
+                alert('Please enter Candidate Name, Job Title and Joining Date');
+                return;
+            }
+            
+            const monthlySalary = salary / 12;
+            
+            // Format date
+            const joinDateFormatted = new Date(joinDate).toLocaleDateString('en-IN', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            
+            const html = `
+                <div style="font-family: 'Times New Roman', serif; max-width: 800px; margin: auto; padding: 40px;">
+                    <!-- Company Letterhead -->
+                    <div style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 40px;">
+                        <h1 style="font-size: 28px; margin-bottom: 10px;">TECHNOVA SOLUTIONS PVT LTD</h1>
+                        <p style="font-size: 14px; color: #555;">123 Business Park, Sector 62, Noida - 201309</p>
+                        <p style="font-size: 14px; color: #555;">Phone: +91 11 2345 6789 | Email: hr@technova.com | Website: www.technova.com</p>
+                    </div>
+                    
+                    <!-- Date -->
+                    <p style="text-align: right; margin-bottom: 30px;">
+                        Date: ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+                    </p>
+                    
+                    <!-- Candidate Address -->
+                    <p style="margin-bottom: 20px;">
+                        <strong>${name}</strong><br>
+                        ${address ? address + '<br>' : ''}
+                        ${email ? 'Email: ' + email + '<br>' : ''}
+                        ${phone ? 'Phone: ' + phone : ''}
+                    </p>
+                    
+                    <!-- Subject -->
+                    <p style="margin: 30px 0; font-weight: bold; font-size: 18px;">
+                        Subject: Offer of Employment - ${jobTitle}
+                    </p>
+                    
+                    <!-- Salutation -->
+                    <p style="margin-bottom: 20px;">Dear ${name},</p>
+                    
+                    <!-- Body -->
+                    <div style="line-height: 1.8; margin-bottom: 30px;">
+                        <p>We are pleased to offer you the position of <strong>${jobTitle}</strong> in our <strong>${dept}</strong> department at Technova Solutions Pvt Ltd.</p>
+                        
+                        <p>Your employment will commence on <strong>${joinDateFormatted}</strong> at our <strong>${location}</strong> location.</p>
+                        
+                        <p><strong>Terms of Employment:</strong></p>
+                        <ul style="margin-left: 30px;">
+                            <li><strong>Annual Compensation:</strong> ₹${formatCurrency(salary)} per annum</li>
+                            <li><strong>Monthly Salary:</strong> ₹${formatCurrency(monthlySalary)}</li>
+                            <li><strong>Reporting To:</strong> ${manager || 'To be assigned'}</li>
+                            <li><strong>Probation Period:</strong> 6 months</li>
+                            <li><strong>Working Hours:</strong> 9:00 AM to 6:00 PM, Monday to Friday</li>
+                        </ul>
+                        
+                        <p>Your appointment is subject to the submission of required documents and successful completion of background verification.</p>
+                        
+                        <p>We believe your skills and experience will be valuable additions to our team and look forward to your positive response.</p>
+                    </div>
+                    
+                    <!-- Closing -->
+                    <div style="margin-top: 50px;">
+                        <p>Sincerely,</p>
+                        <br><br>
+                        <p><strong>Mr. Rajesh Kumar</strong><br>
+                        Head - Human Resources<br>
+                        Technova Solutions Pvt Ltd</p>
+                    </div>
+                    
+                    <!-- Footer -->
+                    <div style="margin-top: 60px; font-size: 12px; color: #777; border-top: 1px dashed #ccc; padding-top: 20px;">
+                        <p><strong>Note:</strong> This offer is valid for 15 days from the date of issue.</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('previewArea').innerHTML = html;
+            alert(`✅ Offer letter generated for ${name}!`);
+        }
+        
+        // Generate Experience Letter
+        function generateExperienceLetter() {
+            const name = document.getElementById('e-emp-name').value.trim();
+            const id = document.getElementById('e-emp-id').value.trim();
+            const designation = document.getElementById('e-designation').value.trim();
+            const joinDate = document.getElementById('e-join-date').value;
+            const leaveDate = document.getElementById('e-leave-date').value;
+            const dept = document.getElementById('e-dept').value.trim();
+            const performance = document.getElementById('e-performance').value;
+            const responsibilities = document.getElementById('e-responsibilities').value.trim();
+            
+            if (!name || !joinDate) {
+                alert('Please enter Employee Name and Joining Date');
+                return;
+            }
+            
+            const joinDateFormatted = new Date(joinDate).toLocaleDateString('en-IN', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            
+            const leaveDateFormatted = leaveDate ? 
+                new Date(leaveDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) :
+                new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+            
+            const html = `
+                <div style="font-family: 'Times New Roman', serif; max-width: 800px; margin: auto; padding: 40px;">
+                    <!-- Company Letterhead -->
+                    <div style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 40px;">
+                        <h1 style="font-size: 28px; margin-bottom: 10px;">TECHNOVA SOLUTIONS PVT LTD</h1>
+                        <p style="font-size: 14px; color: #555;">123 Business Park, Sector 62, Noida - 201309</p>
+                        <p style="font-size: 14px; color: #555;">Phone: +91 11 2345 6789 | Email: hr@technova.com</p>
+                    </div>
+                    
+                    <!-- Date -->
+                    <p style="text-align: right; margin-bottom: 30px;">
+                        Date: ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+                    </p>
+                    
+                    <!-- To Whom It May Concern -->
+                    <p style="margin-bottom: 20px; font-weight: bold;">TO WHOM IT MAY CONCERN</p>
+                    
+                    <!-- Body -->
+                    <div style="line-height: 1.8; margin-bottom: 30px;">
+                        <p>This is to certify that <strong>${name}</strong> ${id ? '(Employee ID: ' + id + ')' : ''} was employed with Technova Solutions Pvt Ltd from <strong>${joinDateFormatted}</strong> to <strong>${leaveDateFormatted}</strong>.</p>
+                        
+                        <p>During this period, ${name} served as <strong>${designation || 'an employee'}</strong> in our <strong>${dept}</strong> department.</p>
+                        
+                        ${responsibilities ? `<p><strong>Key Responsibilities:</strong><br>${responsibilities}</p>` : ''}
+                        
+                        <p>${name}'s performance during the tenure was <strong>${performance}</strong>. ${name} proved to be a sincere, hardworking, and dedicated employee.</p>
+                        
+                        <p>${name} left the company on their own accord to pursue better opportunities. We wish ${name} the very best for future endeavors.</p>
+                    </div>
+                    
+                    <!-- Closing -->
+                    <div style="margin-top: 50px;">
+                        <p>This certificate is issued upon request and for genuine purposes.</p>
+                        <br><br>
+                        <p><strong>Mr. Rajesh Kumar</strong><br>
+                        Head - Human Resources<br>
+                        Technova Solutions Pvt Ltd</p>
+                    </div>
+                    
+                    <!-- Stamp -->
+                    <div style="text-align: right; margin-top: 60px;">
+                        <div style="border: 2px solid #000; padding: 10px 30px; display: inline-block; transform: rotate(5deg);">
+                            <p style="margin: 0; font-weight: bold;">FOR PUMO TECHNOVATION</p>
+                            <p style="margin: 0; font-size: 12px;">Authorized Signatory</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('previewArea').innerHTML = html;
+            alert(`✅ Experience certificate generated for ${name}!`);
+        }
+        
+        // Generate Relieving Letter
+        function generateRelievingLetter() {
+            const name = document.getElementById('r-emp-name').value.trim();
+            const id = document.getElementById('r-emp-id').value.trim();
+            const designation = document.getElementById('r-designation').value.trim();
+            const joinDate = document.getElementById('r-join-date').value;
+            const relieveDate = document.getElementById('r-relieve-date').value;
+            const dept = document.getElementById('r-dept').value.trim();
+            const reason = document.getElementById('r-reason').value;
+            const clearance = document.getElementById('r-clearance').value;
+            
+            if (!name || !joinDate || !relieveDate) {
+                alert('Please enter Employee Name, Joining Date and Relieving Date');
+                return;
+            }
+            
+            const joinDateFormatted = new Date(joinDate).toLocaleDateString('en-IN', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            
+            const relieveDateFormatted = new Date(relieveDate).toLocaleDateString('en-IN', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            
+            const html = `
+                <div style="font-family: 'Times New Roman', serif; max-width: 800px; margin: auto; padding: 40px;">
+                    <!-- Company Letterhead -->
+                    <div style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 20px; margin-bottom: 40px;">
+                        <h1 style="font-size: 28px; margin-bottom: 10px;">TECHNOVA SOLUTIONS PVT LTD</h1>
+                        <p style="font-size: 14px; color: #555;">123 Business Park, Sector 62, Noida - 201309</p>
+                        <p style="font-size: 14px; color: #555;">Phone: +91 11 2345 6789 | Email: hr@technova.com</p>
+                    </div>
+                    
+                    <!-- Date -->
+                    <p style="text-align: right; margin-bottom: 30px;">
+                        Date: ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+                    </p>
+                    
+                    <!-- Employee Address -->
+                    <p style="margin-bottom: 20px;">
+                        <strong>${name}</strong><br>
+                        ${id ? 'Employee ID: ' + id : ''}
+                    </p>
+                    
+                    <!-- Subject -->
+                    <p style="margin: 30px 0; font-weight: bold; font-size: 18px;">
+                        Subject: Relieving Letter
+                    </p>
+                    
+                    <!-- Salutation -->
+                    <p style="margin-bottom: 20px;">Dear ${name},</p>
+                    
+                    <!-- Body -->
+                    <div style="line-height: 1.8; margin-bottom: 30px;">
+                        <p>This is to confirm that you were employed with PUMO TECHNOVATION INDIA Pvt Ltd from <strong>${joinDateFormatted}</strong> to <strong>${relieveDateFormatted}</strong> as <strong>${designation}</strong> in our <strong>${dept}</strong> department.</p>
+                        
+                        <p>Your employment has been terminated on <strong>${relieveDateFormatted}</strong> due to <strong>${reason}</strong>.</p>
+                        
+                        <p>We acknowledge that you have ${clearance.toLowerCase()} and returned all company property in your possession.</p>
+                        
+                        <p>We appreciate your contributions during your tenure with us and wish you success in your future endeavors.</p>
+                    </div>
+                    
+                    <!-- Closing -->
+                    <div style="margin-top: 50px;">
+                        <p>Sincerely,</p>
+                        <br><br>
+                        <p><strong>Mr. Rajesh Kumar</strong><br>
+                        Head - Human Resources<br>
+                        Technova Solutions Pvt Ltd</p>
+                    </div>
+                    
+                    <!-- Clearance Note -->
+                    <div style="margin-top: 60px; font-size: 12px; color: #777; border-top: 1px dashed #ccc; padding-top: 20px;">
+                        <p><strong>Clearance Status:</strong> ${clearance}</p>
+                        <p><strong>Issue Date:</strong> ${new Date().toLocaleDateString('en-IN')}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('previewArea').innerHTML = html;
+            alert(`✅ Relieving letter generated for ${name}!`);
+        }
+        
+        // Calculate Salary
+        function calculateSalary() {
+            const basic = parseFloat(document.getElementById('p-basic').value) || 0;
+            const hra = parseFloat(document.getElementById('p-hra').value) || 0;
+            const da = parseFloat(document.getElementById('p-da').value) || 0;
+            const other = parseFloat(document.getElementById('p-other').value) || 0;
+            const pf = parseFloat(document.getElementById('p-pf').value) || 0;
+            const tax = parseFloat(document.getElementById('p-tax').value) || 0;
+            
+            const gross = basic + hra + da + other;
+            const deductions = pf + tax;
+            const net = gross - deductions;
+            
+            alert(`💰 Salary Calculation\n\n` +
+                  `Basic Salary: ₹${formatCurrency(basic)}\n` +
+                  `HRA: ₹${formatCurrency(hra)}\n` +
+                  `DA: ₹${formatCurrency(da)}\n` +
+                  `Other Allowances: ₹${formatCurrency(other)}\n` +
+                  `PF Deduction: ₹${formatCurrency(pf)}\n` +
+                  `Professional Tax: ₹${formatCurrency(tax)}\n` +
+                  `────────────\n` +
+                  `Gross Salary: ₹${formatCurrency(gross)}\n` +
+                  `Total Deductions: ₹${formatCurrency(deductions)}\n` +
+                  `Net Salary: ₹${formatCurrency(net)}`);
+        }
+        
+        // Print Document
+        function printDocument() {
+            const content = document.getElementById('previewArea').innerHTML;
+            if (content.includes('preview-placeholder')) {
+                alert('Please generate a document first!');
+                return;
+            }
+            
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Print Document</title>
+                    <style>
+                        @media print {
+                            @page { size: A4; margin: 20mm; }
+                        }
+                        body { font-family: Arial; margin: 0; padding: 20px; }
+                        button { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 10px; }
+                    </style>
+                </head>
+                <body>
+                    ${content}
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="window.print()">Print Document</button>
+                        <button onclick="window.close()" style="background: #e74c3c;">Close</button>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+        
+        // Download Document
+        function downloadDocument() {
+            const content = document.getElementById('previewArea').innerHTML;
+            if (content.includes('preview-placeholder')) {
+                alert('Please generate a document first!');
+                return;
+            }
+            
+            // Get current document type
+            const activeBtn = document.querySelector('.doc-type-btn.active');
+            const docType = activeBtn.getAttribute('data-doc');
+            let name = '';
+            
+            if (docType === 'payslip') {
+                name = document.getElementById('p-emp-name').value || 'Employee';
+            } else if (docType === 'offer') {
+                name = document.getElementById('o-candidate-name').value || 'Candidate';
+            } else if (docType === 'experience') {
+                name = document.getElementById('e-emp-name').value || 'Employee';
+            } else if (docType === 'relieving') {
+                name = document.getElementById('r-emp-name').value || 'Employee';
+            }
+            
+            const blob = new Blob([`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>${docType.charAt(0).toUpperCase() + docType.slice(1)} - ${name}</title>
+                    <meta charset="UTF-8">
+                    <style>
+                        body { font-family: Arial; margin: 0; padding: 20px; background: white; }
+                        @media print { @page { size: A4; margin: 20mm; } }
+                    </style>
+                </head>
+                <body>
+                    ${content}
+                </body>
+                </html>
+            `], { type: 'text/html' });
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `${docType}_${name.replace(/\s+/g, '_')}_${Date.now()}.html`;
+            link.click();
+            
+            alert('Document downloaded successfully!');
+        }
+        
+        // Clear Form
+        function clearForm() {
+            if (confirm('Clear all form fields?')) {
+                // Clear all inputs
+                document.querySelectorAll('.form-control').forEach(input => {
+                    if (input.type === 'number') {
+                        // Reset to default values based on document type
+                        const docType = document.querySelector('.doc-type-btn.active').getAttribute('data-doc');
+                        if (docType === 'payslip') {
+                            if (input.id === 'p-basic') input.value = '50000';
+                            else if (input.id === 'p-hra') input.value = '20000';
+                            else if (input.id === 'p-da') input.value = '10000';
+                            else if (input.id === 'p-other') input.value = '5000';
+                            else if (input.id === 'p-pf') input.value = '6000';
+                            else if (input.id === 'p-tax') input.value = '2000';
+                            else input.value = '';
+                        } else {
+                            input.value = '';
+                        }
+                    } else if (input.type === 'month' || input.type === 'date') {
+                        // Set current date for date fields
+                        const now = new Date();
+                        if (input.type === 'month') {
+                            input.value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+                        } else {
+                            input.value = now.toISOString().split('T')[0];
+                        }
+                    } else {
+                        input.value = '';
+                    }
+                });
+                
+                // Clear preview
+                document.getElementById('previewArea').innerHTML = `
+                    <div class="preview-placeholder">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>Document Preview</h4>
+                        <p>Fill details and click Generate</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date for date fields
+            const now = new Date();
+            document.getElementById('p-month').value = now.getFullYear() + '-' + 
+                String(now.getMonth() + 1).padStart(2, '0');
+            
+            // Set today's date for other date fields
+            const today = now.toISOString().split('T')[0];
+            document.getElementById('o-join-date').value = today;
+            document.getElementById('e-join-date').value = today;
+            document.getElementById('e-leave-date').value = today;
+            document.getElementById('r-join-date').value = today;
+            document.getElementById('r-relieve-date').value = today;
+        });
+    </script>
+</body>
+</html>
